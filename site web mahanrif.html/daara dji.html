@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahanrif - Daara Dji</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1a5c1a;
+      --green-mid:    #2a7a2a;
+      --green-nav:    #f5f5f0;
+      --gold:         #d4af37;
+      --white:        #ffffff;
+      --text-light:   #e8f5e8;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background:url("blc.jpg");
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 10px;
+    }
+
+    .site-wrapper {
+      width: 100%;
+      max-width: 980px;
+      background: url("blc.jpg");
+      box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 22px;
+      border-bottom: 2px solid var(--green-mid);
+    }
+
+    .logo-circle img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+
+    .header-text .site-name { color: #fff; font-size: 15px; font-weight: 700; }
+    .header-text .site-name span { color: var(--gold); }
+    .header-text .tagline { color: #e8f5e8; font-size: 11px; margin-top: 2px; }
+    .header-text .url { color: var(--gold); font-size: 12px; font-weight: 600; margin-top: 3px; }
+
+    /* NAV */
+    .nav {
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 3px solid var(--green-mid);
+    }
+
+    .nav-links { list-style: none; display: flex; }
+    .nav-links li a {
+      display: block;
+      padding: 13px 16px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links li a:hover { background: #2a7a2a; color: white; }
+    .nav-links li.active a {
+      background: #2a7a2a;
+      color: white;
+      border-bottom: 3px solid #1a5c1a;
+    }
+
+    [dir="rtl"] .nav-links { flex-direction: row-reverse; }
+    [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+
+    /* LANG SWITCHER */
+    .lang-switcher { position: relative; }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-mid);
+      border: 1px solid #ccc;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background .2s;
+    }
+    .lang-btn:hover { background: #1a7a1a; }
+
+    .lang-btn .arrow {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.7);
+      transition: transform .25s;
+    }
+    .lang-switcher.open .arrow { transform: rotate(180deg); }
+
+    .lang-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #1a5c1a;
+      border: 1px solid #2a7a2a;
+      border-radius: 10px;
+      padding: 6px;
+      min-width: 160px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s;
+      z-index: 200;
+    }
+    .lang-switcher.open .lang-dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      transition: background .15s, color .15s;
+    }
+    .lang-option:hover { background: #2a7a2a; color: white; }
+    .lang-option.active { background: #2a7a2a; color: white; font-weight: 600; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('dalal.jpg') center/cover no-repeat;
+      background-color: #0d3a0d;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--green-dark);
+      opacity: 0.55;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 28px;
+    }
+
+    /* SECTIONS */
+    section {
+      background: url("blc.jpg");
+      padding: 30px 22px;
+    }
+    section:nth-child(even) {
+      background:url("blc.jpg");
+    }
+
+    .HIS {
+      text-align: center;
+    }
+    .HIS h2 {
+      text-align: center;
+      font-size: 22px;
+      color: #013a24;
+      font-family: 'Amiri', serif;
+      margin-bottom: 8px;
+    }
+
+    .separateur {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    /* Historique block */
+    .k {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .k img {
+      height: 220px;
+      width: 220px;
+      border-radius: 10px;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .k p {
+      font-size: 13px;
+      color: white;
+      background: var(--green-dark);
+      width: 760px;
+      border-radius: 10px;
+      padding: 18px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    [dir="rtl"] .k p {
+      text-align: right;
+    }
+
+    /* Djewrignes */
+    .daa h2 {
+      text-align: center;
+      font-size: 22px;
+      color: #013a24;
+      font-family: 'Amiri', serif;
+      margin-bottom: 8px;
+    }
+
+    #kourel {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .krl1 {
+      text-align: center;
+    }
+
+    .krl1 img {
+      height: 150px;
+      width: 130px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .krl1 p {
+      font-size: 13px;
+      color: #031a03;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Projet */
+    #P {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    #P p {
+      color: white;
+      background-color: var(--green-dark);
+      max-width: 500px;
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    [dir="rtl"] #P p {
+      text-align: right;
+    }
+
+    #P img {
+      height: 200px;
+      width: 140px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .ent {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .ent button {
+      background: var(--green-dark);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .ent button:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    .cafe {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .cafe img {
+      height: 200px;
+      border-radius: 10px;
+    }
+    .cafe h1 {
+      font-size: 15px;
+      color: red;
+      text-decoration: underline;
+      margin-top: 8px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--green-dark);
+      border-top: 2px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+    }
+    .footer .url {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Transition langue */
+    [data-i18n] {
+      transition: opacity 0.2s ease;
+    }
+    .lang-changing [data-i18n] {
+      opacity: 0;
+    }
+    .HIS h1{
+      background: url("blc.jpg");
+      font-size: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-circle">
+      <img src="logo.jpeg" alt="Logo Mahanrif">
+    </div>
+    <div class="header-text">
+      <div class="site-name">Site Web <span>Mahanrif</span> — <span data-i18n="header_officiel">OFFICIEL</span></div>
+      <div class="tagline">Mahanrif TV</div>
+      <div class="url">www.mahanrif.com</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <ul class="nav-links">
+      <li><a href="accueil.html"  data-i18n="nav_accueil">Accueil</a></li>
+      <li class="active"><a href="daara dji.html" data-i18n="nav_daara">Daaradji ▾</a></li>
+      <li><a href="anim.html"     data-i18n="nav_anim">Animation</a></li>
+      <li><a href="mah.html"      data-i18n="nav_pedago">Pédagogie</a></li>
+      <li><a href="cult.html"     data-i18n="nav_cult">Culturelle</a></li>
+      <li><a href="contac.html"   data-i18n="nav_contact">Contact</a></li>
+    </ul>
+
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn">
+        <span id="currentFlag">🇫🇷</span>
+        <span id="currentLang">FR</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option" data-lang="ar" data-flag="🇸🇦" data-dir="rtl" data-label="AR">
+          <span>🇸🇦</span> العربية
+        </div>
+        <div class="lang-option" data-lang="en" data-flag="🇬🇧" data-dir="ltr" data-label="EN">
+          <span>🇬🇧</span> English
+        </div>
+        <div class="lang-option active" data-lang="fr" data-flag="🇫🇷" data-dir="ltr" data-label="FR">
+          <span>🇫🇷</span> Français
+        </div>
+        <div class="lang-option" data-lang="es" data-flag="🇪🇸" data-dir="ltr" data-label="ES">
+          <span>🇪🇸</span> Español
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" data-i18n="hero_title">DAALAL JAMM</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">daara mahanrif</p>
+    </div>
+  </section>
+
+  <!-- HISTORIQUE -->
+  <section>
+    <div class="HIS">
+      <h2 data-i18n="section_historique">HISTORIQUE DU DAARA</h2>
+      <div class="separateur">~~★~~</div>
+      <div class="k">
+        
+        <p >
+Historique Daara Mahanrif :
+Le Daara Mahanrif fut l'accomplissement du rêve et de la détermination de jeunes élèves mourides au Lycée Malick Sy de Thiès. Il est fondé en 1977 dans le but de permettre aux apprenants de se soucier de leur religion à travers les écrits de Cheikh Ahmadou Bamba mais aussi d'oeuvrer pour la continuité du leg du vénéré Cheikh dans les établissements scolaires. Le Nom du Daara fut donné par Serigne Abdou Lahad Mbacké, Khalif général des mourides à l'époque et fils de Cheikh Ahmadou Bamba après un ziar mémorable que les membres ont effectué à Touba sous la direction de Mourchid S Souleymane Sy. 
+Le Daara a eu à traverser des périodes difficiles notamment au début de sa naissance où des problèmes ont été notés avec l'administration de l'école de l'époque, un peu hostile à cette idée qui est une première dans un établissement scolaire.  
+Mourchid S Souleymane Sy, figure marquant de Mahanrif a été même écaré de l'école pendant des mois à cause de sa détermination et de son engagement pour l'édification d'une mosquée dans l'établissement. Malgré cela , il a brillamment réussi à l'examen du baccalauréat la même année.
+Aussi les activités journalières communément appelées ''jotaayu Darou Salam'' qui se déroulaient dans l'enceinte de l'établissement se tiennent depuis quelques années à côté du portail principal de l'école à cause des mêmes soucis.
+Côté réalisation , Mahanrif a eu a initier beaucoup de personnes à la lecture notamment du Coran et des écrits de Cheikh Ahmadou Bamba. Certains ont même eu à se procurer d'importants enseignements sur leur religion en général. 
+De plus, beaucoup de membres ont eu à être initiés aux petites activités et consorts indispensables pour le mouride.
+Ainsi après prés d'une demi siècle, le Daara Mahanrif demeure toujours debout et reste un pilier essentiel pour la formation des jeunes et élèves mourides. 
+
+Pour conclure, il serait important de souligner que ceci n'est pas un bilan, mais un petit résumé du chemin parcouru de 1977 jusqu'à nos jours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DJEWRIGNES -->
+  <section>
+    <div class="daa">
+      <h2 data-i18n="section_djewrignes">DJEWRIGNES</h2>
+      <div class="separateur">~~★~~</div>
+      <div id="kourel">
+        <div class="krl1">
+          <img src="bara.jpg" alt="S Bara Gueye">
+          <p>S Bara Gueye<br>"2010-2011"</p>
+        </div>
+        <div class="krl1">
+          <img src="joum.jpg" alt="S Mbacké Joum">
+          <p>S Mbacké Joum<br>"2020-2022"</p>
+        </div>
+        <div class="krl1">
+          <img src="ndiaye.jpg" alt="S Mbacké Ndiaye">
+          <p>S Mbacké Ndiaye<br>"2022-2024"</p>
+        </div>
+        <div class="krl1">
+          <img src="moustapha.jpg" alt="S Moustapha">
+          <p data-i18n="djewrigne_actuel">S Moustapha<br>"2024-jusqu'à nos jours"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- programmes -->
+  <section>
+    <div class="HIS">
+      <h2>PROGRAMME ANNUELLE</h2>
+      <div class="separateur">~~★~~</div>
+      <h1>Ziar Khalif general des Mourides</h1>
+      <br>
+      <br>
+      <h1>Ziar Khalif general des bayes fall</h1>
+      <br>
+      <br>
+      <h1>ziar Ndongo yi</h1>
+      <br>
+      <br>
+      <h1>Ziar Serigne Souleymane Sy</h1>
+      <br>
+      <br>
+      <h1>ziar Soxna Ami mar</h1>
+      <br>
+      <br>
+      <h1>Thiante annuelle</h1>
+    </div>
+  </section>
+  <!-- ARCHIVES -->
+   <section>
+    <div class="HIS">
+      <h2 data-i18n="section_archives">ARCHIVES</h2>
+      <div class="separateur">~~★~~</div>
+    </div>
+  </section>
+
+  <!-- PROJET -->
+  <section>
+    <div class="HIS">
+      <h2 data-i18n="section_projet">PROJET</h2>
+      <div class="separateur">~~★~~</div>
+      <div id="P">
+        <img src="kounkatiman2.jpeg" alt="Kun Kaatiman">
+        <p data-i18n="projet_texte">
+Cette oeuvre de Cheikh Ahmadou Bamba M'Backé s'adresse à tous ceux qui veulent acquérir le savoir et atteindre un objectif dans cette vie terrestre. C'est un poème qui renferme beaucoup de choses utiles pour l'éveil des consciences. Kun Kaatiman est un poème de huit vers que chaque Mouride (aspirant) doit tenir en compte, le prendre au sérieux pour sa marche vers DIEU.
+        </p>
+        <img src="kunkatiman1.jpeg" alt="Kun Kaatiman 2">
+      </div>
+      <div class="ent">
+        <a href="projet kounkatiman.html"><button data-i18n="btn_entrer">ENTRER</button></a>
+      </div>
+      <div class="cafe">
+        <img src="cafe.jpeg" alt="Projet en cours">
+        <h1 data-i18n="projet_en_cours">projet en cours</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTES -->
+  <section>
+    <div class="HIS">
+      <h2 data-i18n="section_chartes">CHARTES</h2>
+      <div class="separateur">~~★~~</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="url">www.mahanrif.com</span>
+  </div>
+
+</div>
+
+<script>
+  // ─── TRADUCTIONS ───────────────────────────────────────────────
+  const translations = {
+    fr: {
+      header_officiel:    "OFFICIEL",
+      nav_accueil:        "Accueil",
+      nav_daara:          "Daaradji ▾",
+      nav_anim:           "Animation",
+      nav_pedago:         "Pédagogie",
+      nav_cult:           "Culturelle",
+      nav_contact:        "Contact",
+      hero_title:         "DAALAL JAMM",
+      hero_subtitle:      "daara mahanrif",
+      section_historique: "HISTORIQUE DU DAARA",
+      historique_texte:   `Le Daara Mahanrif fut l'accomplissement du rêve et de la détermination de jeunes élèves mourides au Lycée Malick Sy de Thiès. Il est fondé en 1977 dans le but de permettre aux apprenants de se soucier de leur religion à travers les écrits de Cheikh Ahmadou Bamba mais aussi d'oeuvrer pour la continuité du leg du vénéré Cheikh dans les établissements scolaires. Le Nom du Daara fut donné par Serigne Abdou Lahad Mbacké, Khalif général des mourides à l'époque et fils de Cheikh Ahmadou Bamba après un ziar mémorable que les membres ont effectué à Touba sous la direction de Mourchid S Souleymane Sy.`,
+      section_djewrignes: "DJEWRIGNES",
+      djewrigne_actuel:   "S Moustapha<br>\"2024-jusqu'à nos jours\"",
+      section_archives:   "ARCHIVES",
+      section_projet:     "PROJET",
+      projet_texte:       `Cette oeuvre de Cheikh Ahmadou Bamba M'Backé s'adresse à tous ceux qui veulent acquérir le savoir et atteindre un objectif dans cette vie terrestre. C'est un poème qui renferme beaucoup de choses utiles pour l'éveil des consciences. Kun Kaatiman est un poème de huit vers que chaque Mouride (aspirant) doit tenir en compte, le prendre au sérieux pour sa marche vers DIEU.`,
+      btn_entrer:         "ENTRER",
+      projet_en_cours:    "projet en cours",
+      section_chartes:    "CHARTES",
+    },
+
+    en: {
+      header_officiel:    "OFFICIAL",
+      nav_accueil:        "Home",
+      nav_daara:          "Daaradji ▾",
+      nav_anim:           "Animation",
+      nav_pedago:         "Pedagogy",
+      nav_cult:           "Culture",
+      nav_contact:        "Contact",
+      hero_title:         "DAALAL JAMM",
+      hero_subtitle:      "daara mahanrif",
+      section_historique: "HISTORY OF THE DAARA",
+      historique_texte:   `The Daara Mahanrif was the fulfillment of the dream and determination of young Mouride students at the Lycée Malick Sy in Thiès. It was founded in 1977 with the aim of allowing learners to engage with their religion through the writings of Cheikh Ahmadou Bamba, and to work for the continuation of the venerated Cheikh's legacy in educational institutions. The name of the Daara was given by Serigne Abdou Lahad Mbacké, then Khalif General of the Mourides and son of Cheikh Ahmadou Bamba, after a memorable ziar the members made to Touba under the guidance of Mourchid S Souleymane Sy.`,
+      section_djewrignes: "DJEWRIGNES",
+      djewrigne_actuel:   "S Moustapha<br>\"2024-present\"",
+      section_archives:   "ARCHIVES",
+      section_projet:     "PROJECT",
+      projet_texte:       `This work by Cheikh Ahmadou Bamba M'Backé is addressed to all those who wish to acquire knowledge and achieve a goal in this earthly life. It is a poem that contains many things useful for the awakening of consciousness. Kun Kaatiman is a poem of eight verses that every Mouride (aspirant) must take into account and take seriously on their path toward GOD.`,
+      btn_entrer:         "ENTER",
+      projet_en_cours:    "project in progress",
+      section_chartes:    "CHARTERS",
+    },
+
+    ar: {
+      header_officiel:    "الرسمي",
+      nav_accueil:        "الرئيسية",
+      nav_daara:          "دارا دجي ▾",
+      nav_anim:           "الأنشطة",
+      nav_pedago:         "التربية",
+      nav_cult:           "الثقافة",
+      nav_contact:        "التواصل",
+      hero_title:         "دالال جام",
+      hero_subtitle:      "داراه محن عريف",
+      section_historique: "تاريخ الداراه",
+      historique_texte:   `كانت داراه محنريف تحقيقًا لحلم وإصرار طلاب مريدين شباب في ثانوية مالك سي بتيس. تأسست عام 1977 بهدف تمكين المتعلمين من الاهتمام بدينهم من خلال كتابات الشيخ أحمدو بامبا، والعمل على استمرار إرث الشيخ المبجل في المؤسسات التعليمية. أُعطي اسم الداراه من طرف سيدي عبد الأحد مبكي، الخليفة العام للمريدين آنذاك وابن الشيخ أحمدو بامبا، بعد زيارة لا تُنسى قام بها الأعضاء إلى طوبى بقيادة المرشد سيدي سليمان سي.`,
+      section_djewrignes: "الجويرينيون",
+      djewrigne_actuel:   "سيدي مصطفى<br>\"2024 - حتى اليوم\"",
+      section_archives:   "الأرشيف",
+      section_projet:     "المشروع",
+      projet_texte:       `هذا العمل للشيخ أحمدو بامبا مبكي موجّه لكل من يريد اكتساب العلم وتحقيق هدف في هذه الحياة الدنيا. إنه قصيدة تحتوي على أشياء كثيرة مفيدة لإيقاظ الضمائر. كون كاتيمان قصيدة من ثمانية أبيات يجب على كل مريد (مريد) مراعاتها وأخذها بجدية في مسيرته نحو الله.`,
+      btn_entrer:         "دخول",
+      projet_en_cours:    "مشروع قيد الإنجاز",
+      section_chartes:    "الميثاق",
+    },
+
+    es: {
+      header_officiel:    "OFICIAL",
+      nav_accueil:        "Inicio",
+      nav_daara:          "Daaradji ▾",
+      nav_anim:           "Animación",
+      nav_pedago:         "Pedagogía",
+      nav_cult:           "Cultural",
+      nav_contact:        "Contacto",
+      hero_title:         "DAALAL JAMM",
+      hero_subtitle:      "daara mahanrif",
+      section_historique: "HISTORIA DEL DAARA",
+      historique_texte:   `El Daara Mahanrif fue el cumplimiento del sueño y la determinación de jóvenes estudiantes mourides en el Liceo Malick Sy de Thiès. Fue fundado en 1977 con el objetivo de permitir a los aprendices interesarse por su religión a través de los escritos de Cheikh Ahmadou Bamba, y trabajar por la continuidad del legado del venerado Cheikh en los centros educativos. El nombre del Daara fue dado por Serigne Abdou Lahad Mbacké, Khalif general de los mourides en esa época e hijo de Cheikh Ahmadou Bamba, tras una memorable visita que los miembros realizaron a Touba bajo la dirección del Mourchid S Souleymane Sy.`,
+      section_djewrignes: "DJEWRIGNES",
+      djewrigne_actuel:   "S Moustapha<br>\"2024-hasta hoy\"",
+      section_archives:   "ARCHIVOS",
+      section_projet:     "PROYECTO",
+      projet_texte:       `Esta obra de Cheikh Ahmadou Bamba M'Backé se dirige a todos aquellos que desean adquirir conocimiento y alcanzar un objetivo en esta vida terrena. Es un poema que contiene muchas cosas útiles para el despertar de las conciencias. Kun Kaatiman es un poema de ocho versos que todo Mouride (aspirante) debe tener en cuenta y tomarlo en serio en su camino hacia DIOS.`,
+      btn_entrer:         "ENTRAR",
+      projet_en_cours:    "proyecto en curso",
+      section_chartes:    "ESTATUTOS",
+    }
+  };
+
+  // ─── ÉTAT ──────────────────────────────────────────────────────
+  let currentLang = 'fr';
+
+  // ─── APPLIQUER LA LANGUE ───────────────────────────────────────
+  function applyLang(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    const langData = {
+      ar: { flag: '🇸🇦', label: 'AR', dir: 'rtl' },
+      en: { flag: '🇬🇧', label: 'EN', dir: 'ltr' },
+      fr: { flag: '🇫🇷', label: 'FR', dir: 'ltr' },
+      es: { flag: '🇪🇸', label: 'ES', dir: 'ltr' },
+    };
+
+    // Mettre à jour html dir & lang
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', langData[lang].dir);
+
+    // Mettre à jour le bouton
+    document.getElementById('currentFlag').textContent = langData[lang].flag;
+    document.getElementById('currentLang').textContent = langData[lang].label;
+
+    // Marquer l'option active
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+
+    // Traduire tous les éléments data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) {
+        el.innerHTML = t[key];
+      }
+    });
+
+    currentLang = lang;
+  }
+
+  // ─── TOGGLE DROPDOWN ──────────────────────────────────────────
+  const langSwitcher = document.getElementById('langSwitcher');
+  const langBtn      = document.getElementById('langBtn');
+
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langSwitcher.classList.toggle('open');
+  });
+
+  document.addEventListener('click', () => {
+    langSwitcher.classList.remove('open');
+  });
+
+  // ─── CLIC SUR UNE OPTION ──────────────────────────────────────
+  document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const lang = opt.dataset.lang;
+      applyLang(lang);
+      langSwitcher.classList.remove('open');
+    });
+  });
+
+  // Init
+  applyLang('fr');
+</script>
+</body>
+</html>

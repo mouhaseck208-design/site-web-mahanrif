@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bibliothèque – Xamlé</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark:  #1a5c1a;
+      --green:       #2a7a2a;
+      --green-light: #3d9e3d;
+      --gold:        #c8a84b;
+      --gold-light:  #e8c96a;
+      --cream:       #faf8f2;
+      --white:       #ffffff;
+      --text:        #1a1a1a;
+      --text-muted:  #6b7280;
+      --border:      #e0ddd4;
+      --shadow:      rgba(26,92,26,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: url("blc.jpg");
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-light) 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(200,168,75,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .header-ornament {
+      font-family: 'Amiri', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      opacity: 0.8;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      position: relative;
+    }
+    header h1 span { color: var(--gold-light); }
+    .header-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 10px;
+      position: relative;
+      letter-spacing: 0.05em;
+    }
+    .controls {
+      max-width: 960px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab:hover { border-color: var(--green); color: var(--green); }
+    .tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .stats-bar {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .stats-bar span { color: var(--green); font-weight: 600; }
+    .grid {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.4s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card::before { content: ''; display: block; height: 3px; width: 100%; }
+    .card[data-type="xassida"]::before  { background: var(--green); }
+    .card[data-type="jangalem"]::before { background: #7c3aed; }
+    .card[data-type="xamxam"]::before   { background: #0369a1; }
+    .card[data-type="waxtaan"]::before  { background: #b45309; }
+    .card[data-type="ndekaan"]::before  { background: #be185d; }
+    .card-header { padding: 18px 18px 12px; display: flex; align-items: flex-start; gap: 12px; }
+    .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.25rem; }
+    .icon-xassida  { background: linear-gradient(135deg,#e8f5e8,#c8e6c8); }
+    .icon-jangalem { background: linear-gradient(135deg,#ede9fe,#ddd6fe); }
+    .icon-xamxam   { background: linear-gradient(135deg,#e0f2fe,#bae6fd); }
+    .icon-waxtaan  { background: linear-gradient(135deg,#fef3e0,#fde68a); }
+    .icon-ndekaan  { background: linear-gradient(135deg,#fce7f3,#fbcfe8); }
+    .card-meta { flex: 1; }
+    .card-category { font-size: 0.70rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .cat-xassida  { color: var(--green); }
+    .cat-jangalem { color: #7c3aed; }
+    .cat-xamxam   { color: #0369a1; }
+    .cat-waxtaan  { color: #b45309; }
+    .cat-ndekaan  { color: #be185d; }
+    .card-title { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .card-body { padding: 0 18px 14px; flex: 1; }
+    .card-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; }
+    .card-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .card-size { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .btn-download { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-family: 'Tajawal', sans-serif; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.2s; color: #fff; }
+    .btn-xassida  { background: var(--green); }
+    .btn-xassida:hover  { background: var(--green-dark); }
+    .btn-jangalem { background: #7c3aed; }
+    .btn-jangalem:hover { background: #6d28d9; }
+    .btn-xamxam   { background: #0369a1; }
+    .btn-xamxam:hover   { background: #075985; }
+    .btn-waxtaan  { background: #b45309; }
+    .btn-waxtaan:hover  { background: #92400e; }
+    .btn-ndekaan  { background: #be185d; }
+    .btn-ndekaan:hover  { background: #9d174d; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--text); }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .filter-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦</div>
+  <h1>Bibliothèque <span>Xamlé</span></h1>
+  <p class="header-sub">Xassidas · Jangalèm · Xam-Xam · Waxtaan · Ndékaan yi</p>
+</header>
+
+<div class="controls">
+  <div class="filter-tabs">
+    <input type="text" id="searchInput" placeholder="Rechercher…"/>
+    <button class="tab active" data-filter="xassida">📖 Xassidas</button>
+    <button class="tab" data-filter="jangalem">🎓 Jangalèm Seriñ bi</button>
+    <button class="tab" data-filter="xamxam">💡 Xam-Xam</button>
+    <button class="tab" data-filter="waxtaan">🎙️ Waxtaan</button>
+    <button class="tab" data-filter="ndekaan">🎵 Ndékaan yi</button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <span id="countDisplay">0</span> document(s) trouvé(s)
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  const documents = [
+    { id:1,  type:"xassida",  titre:"Jazboul Mouride",       description:"Premier xassida de Serigne Touba, expression de son amour pour le Prophète ﷺ.",          taille:"1.2 Mo", url:"#" },
+    { id:2,  type:"xassida",  titre:"Muridiyya",             description:"Xassida fondateur de la voie mouride, récité lors des grandes occasions religieuses.",     taille:"0.9 Mo", url:"#" },
+    { id:3,  type:"xassida",  titre:"Massalikul Jinan",      description:"Les chemins du paradis — un des xassidas les plus célèbres de Khadimoul Rassoul.",        taille:"2.1 Mo", url:"#" },
+    { id:4,  type:"xassida",  titre:"Tazawwadu Murid",       description:"La provision du mouride — guide spirituel pour le disciple sur la voie de Dieu.",         taille:"1.8 Mo", url:"#" },
+    { id:5,  type:"jangalem", titre:"Leçon 1 – Les Piliers de l'Islam", description:"Enseignements fondamentaux de Serigne Touba sur les cinq piliers de l'Islam.", taille:"1.0 Mo", url:"#" },
+    { id:6,  type:"jangalem", titre:"Leçon 2 – La Prière (Salat)",      description:"Guide pratique et spirituel sur la prière quotidienne selon la voie mouride.",  taille:"1.3 Mo", url:"#" },
+    { id:7,  type:"jangalem", titre:"Leçon 3 – Tarbiyya",               description:"L'éducation de l'âme et la purification intérieure chez Khadimoul Rassoul.",   taille:"0.8 Mo", url:"#" },
+    { id:8,  type:"xamxam",   titre:"Connaissance de Dieu",             description:"Textes de Serigne Touba sur la ma'rifa et la connaissance divine profonde.",    taille:"1.5 Mo", url:"#" },
+    { id:9,  type:"xamxam",   titre:"La Voie Mouride expliquée",        description:"Présentation claire de la tariqa mouride, ses principes et ses fondements.",    taille:"2.0 Mo", url:"#" },
+    { id:10, type:"xamxam",   titre:"Sciences Islamiques",              description:"Recueil de textes sur le fiqh, l'aqida et la théologie islamique.",             taille:"2.4 Mo", url:"#" },
+    { id:11, type:"waxtaan",  titre:"Waxtaan 1 – Le Travail",           description:"Serigne Touba sur la valeur du liggéy (travail) comme culte divin.",           taille:"0.7 Mo", url:"#" },
+    { id:12, type:"waxtaan",  titre:"Waxtaan 2 – La Résistance",        description:"Discours sur le jihad du savoir face à l'oppression coloniale.",               taille:"0.9 Mo", url:"#" },
+    { id:13, type:"waxtaan",  titre:"Waxtaan 3 – Touba",                description:"Signification spirituelle de la fondation de la cité sainte de Touba.",        taille:"0.6 Mo", url:"#" },
+    { id:14, type:"ndekaan",  titre:"Ndékaan – Grand Magal",            description:"Chants et poèmes récités lors du Grand Magal de Touba.",                       taille:"1.1 Mo", url:"#" },
+    { id:15, type:"ndekaan",  titre:"Ndékaan – Gamou",                  description:"Recueil de chants mourides pour la nuit du Gamou.",                            taille:"0.8 Mo", url:"#" },
+    { id:16, type:"ndekaan",  titre:"Ndékaan – Zikr",                   description:"Textes des litanies et invocations de la confrérie mouride.",                  taille:"1.4 Mo", url:"#" },
+  ];
+
+  const config = {
+    xassida:  { emoji:"📖", label:"Xassida" },
+    jangalem: { emoji:"🎓", label:"Jangalèm Seriñ bi" },
+    xamxam:   { emoji:"💡", label:"Xam-Xam" },
+    waxtaan:  { emoji:"🎙️", label:"Waxtaan" },
+    ndekaan:  { emoji:"🎵", label:"Ndékaan yi" },
+  };
+
+  const grid = document.getElementById('grid');
+  const countDisplay = document.getElementById('countDisplay');
+  let activeFilter = 'xassida'; // premier onglet actif par défaut
+
+  function render() {
+    const filtered = documents.filter(d => d.type === activeFilter);
+    countDisplay.textContent = filtered.length;
+
+    grid.innerHTML = filtered.map((d, i) => {
+      const c = config[d.type];
+      return `
+      <div class="card" data-type="${d.type}" style="animation-delay:${i*0.05}s">
+        <div class="card-header">
+          <div class="card-icon icon-${d.type}">${c.emoji}</div>
+          <div class="card-meta">
+            <div class="card-category cat-${d.type}">${c.label}</div>
+            <div class="card-title">${d.titre}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">${d.description}</p>
+        </div>
+        <div class="card-footer">
+          <div class="card-size">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+            </svg>
+            PDF · ${d.taille}
+          </div>
+          <a href="${d.url}" download class="btn-download btn-${d.type}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Télécharger
+          </a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
+ <section>
+  <!-- CONTENU PRINCIPAL -->
+  <div class="main">
+
+    <!-- PHOTO À GAUCHE -->
+    <div class="photo-col">
+      <!-- Remplacez ce bloc par votre image :
+           <img src="serigne-touba.jpg" style="width:100%;height:380px;object-fit:cover;display:block;"> -->
+      <div class="photo-frame">
+        <div class="icon"></div>
+        <div class="hint"><img src="s touba.jpg" alt=""></div>
+      </div>
+      <div class="photo-caption">Cheikh Ahmadou Bamba Mbacké — Serigne Touba</div>
+    </div>
+
+    <!-- TEXTE À DROITE -->
+    <div class="text-col">
+      <div class="text-card">
+        <h2>S touba ak XAM XAM</h2>
+        <P>en rappelant que le mouridisme est la conception islamique de la communauté de foi,de vie et de code de vie, la notion de science mérite une petite clarification. il faut distinguer la science religieuse pure, des sciences instrumentales:les sciences religieuses sont rigoureusement et spécifiquement islamiques( les sciences coraniques, mes sciences du hadith, le ssciences du tawhîd(l’unicité de Dieu et de l Mystique);
+les sciences instrumentales sont les sciences qui sont au service des sciences religieuses et permettent leur approfondissement et toutes les autres sciences qui assurent à l’homme un mieux-étre sans nuire à sa crainte envers Dieu.
+Dans ce domaine, le cheikh a revivifié toutes les formes de sciences religieuses, par des ouvrages mis en vers et contenant « ce que les gens dans leur sommeil d’ignorance, ont rendu lettre morte ».
+le cheikh est un « mujaddid » sa mission est donc de rénover la religion ; c’est pourquoi, il a non seulement ecrit des livres de sciences religieuses, mais aussi il a créé des centres d’enseignement religieux où, en plus des sciences coraniques,on y enseigne les sciences islamiques, dont plusieurs à partir de ses livres, ces centres , l’exemple de celui de ndâme, Dârou salam, ont formé des érudits sur l’enseignement islamique traditionnel</div>
+   </P>
+  
+   
+   </section>
+ 
+  <!-- CONTENU PRINCIPAL -->
+  <div class="main">
+
+    <!-- PHOTO À GAUCHE -->
+    <div class="photo-col">
+      <!-- Remplacez ce bloc par votre image :
+           <img src="serigne-touba.jpg" style="width:100%;height:380px;object-fit:cover;display:block;"> -->
+      <div class="photo-frame">
+        <div class="icon"></div>
+        <div class="hint"><img src="mame ch.jpeg" alt=""></div>
+      </div>
+      <div class="photo-caption">Cheikh Ahmadou Bamba Mbacké — Serigne Touba</div>
+    </div>
+
+    <!-- TEXTE À DROITE -->
+    <div class="text-col">
+      <div class="text-card">
+        <h2>WAXI MAME CHEIKH IBRA</h2>
+        <P>en rappelant que le mouridisme est la conception islamique de la communauté de foi,de vie et de code de vie, la notion de science mérite une petite clarification. il faut distinguer la science religieuse pure, des sciences instrumentales:les sciences religieuses sont rigoureusement et spécifiquement islamiques( les sciences coraniques, mes sciences du hadith, le ssciences du tawhîd(l’unicité de Dieu et de l Mystique);
+les sciences instrumentales sont les sciences qui sont au service des sciences religieuses et permettent leur approfondissement et toutes les autres sciences qui assurent à l’homme un mieux-étre sans nuire à sa crainte envers Dieu.
+Dans ce domaine, le cheikh a revivifié toutes les formes de sciences religieuses, par des ouvrages mis en vers et contenant « ce que les gens dans leur sommeil d’ignorance, ont rendu lettre morte ».
+le cheikh est un « mujaddid » sa mission est donc de rénover la religion ; c’est pourquoi, il a non seulement ecrit des livres de sciences religieuses, mais aussi il a créé des centres d’enseignement religieux où, en plus des sciences coraniques,on y enseigne les sciences islamiques, dont plusieurs à partir de ses livres, ces centres , l’exemple de celui de ndâme, Dârou salam, ont formé des érudits sur l’enseignement islamique traditionnel
+   </P>
+   </section>
+ 

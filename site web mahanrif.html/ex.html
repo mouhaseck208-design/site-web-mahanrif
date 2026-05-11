@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahanrif – Site Officiel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1a5c1a;
+      --green-mid:    #2a7a2a;
+      --green-nav:    #f5f5f0;
+      --gold:         #d4af37;
+      --white:        #ffffff;
+      --text-light:   #e8f5e8;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: url("blc.jpg");
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 10px;
+    }
+
+    .site-wrapper {
+      width: 100%;
+      max-width: 980px;
+      background: none;
+      box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 22px;
+      border-bottom: 2px solid var(--green-mid);
+    }
+
+    .logo-circle img{
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .header-text { flex: 1; }
+    .header-text .site-name {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .header-text .site-name span { color: var(--gold); }
+    .header-text .tagline {
+      color: #e8f5e8;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .header-text .url {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* NAV */
+    .nav {
+      background: var(--green-nav);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 3px solid var(--green-mid);
+    }
+
+    .nav-links { list-style: none; display: flex; }
+    .nav-links li a {
+      display: block;
+      padding: 13px 16px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links li a:hover { background: #2a7a2a; color: white; }
+    .nav-links li.active a {
+      background: #2a7a2a;
+      color: white;
+      border-bottom: 3px solid #1a5c1a;
+    }
+
+    .nav-flag {
+      display: flex;
+      border-radius: 3px;
+      overflow: hidden;
+      width: 32px; height: 22px;
+      border: 1px solid #ccc;
+    }
+    .nav-flag .b { background: #002395; flex:1; }
+    .nav-flag .w { background: white;   flex:1; }
+    .nav-flag .r { background: #ED2939; flex:1; }
+
+    /* MAIN */
+    .main {
+      background: var(--green-dark);
+      display: flex;
+      gap: 22px;
+      padding: 22px;
+      align-items: flex-start;
+    }
+
+    .photo-col { flex: 0 0 340px; }
+
+    .photo-frame {
+      width: 100%;
+      height: 380px;
+      background: linear-gradient(160deg, #1e4a1e 0%, #0d260d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.35);
+      font-size: 13px;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .photo-frame .icon { font-size: 90px; opacity: 0.2; }
+    .photo-frame .hint {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+
+    .photo-caption {
+      background: rgba(0,0,0,0.4);
+      color: var(--gold);
+      font-family: 'Amiri', serif;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .text-card h2 {
+      color: #ffffff;
+      font-family: 'Amiri', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 10px;
+    }
+    .text-card h2::before { content: '—'; color: var(--gold); }
+
+  
+
+    /* FOOTER */
+    .footer {
+      background: var(--green-dark);
+      border-top: 2px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+    }
+    .footer .url {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .hero-title {
+      font-size: 42px;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+     /* HERO */
+    .hero {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('h1.jpg') center/cover no-repeat;
+      height: 450px;
+      border: #02341e solid;
+    }
+
+    /* ✦ OVERLAY NOIRE ✦ */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:var(--green-dark);
+      opacity: 0.4;
+    }
+
+    .btn-decouvrez {
+      background: #2a7a2a;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-decouvrez:hover {
+      background: #3a9a3a;
+      transform: translateY(-1px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+     align-items: center;
+    }
+
+    .play-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.7);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+   
+.daa{
+  text-align: center;
+  font-size: 20px;
+  color: #02341e;
+}
+.k{
+  display: flex;
+  gap: 10px;
+}
+.k img{
+  height: 300px;
+  width: 400px;
+  margin-left: 20PX;
+  border-radius: 15px;
+  border: #111 solid;
+}
+.k p{
+  font-size: 10px;
+  color: #033003;
+
+}
+.krl1 img{
+  height: 150px;
+  width: 200px;
+  border: #ccc solid;
+  border-radius: 10px;
+}
+#kourel{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.S{
+   background:green;
+      color: rgb(22, 43, 1);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+}
+.t{
+  height: 400px;
+  width: 800px;
+  border-radius: 10px;
+  justify-content: center;
+  margin-left: 10%;
+  margin-right: 50%;
+  border-bottom: #02341e solid;
+}
+.J{
+  height: 300px;
+  width: 800px;
+  border-radius: 10px;
+  justify-content: center;
+  margin-left: 10%;
+  margin-right: 50%;
+  border-bottom-right-radius: #02341e solid;
+}
+.U{
+  height: 400px;
+  width: 800px;
+  border-radius: 10px;
+  justify-content: center;
+  margin-left: 10%;
+  margin-right: 50%;
+   border-bottom: #02341e solid;
+}
+.fan-gallery {
+      position: relative;
+      width: 640px;
+      height: 260px;
+      margin-bottom: 60px;
+      transform: translateX(50px);
+    }
+
+    .fan-gallery .card {
+      position: absolute;
+      width: 220px;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+      cursor: pointer;
+    
+    }
+
+    .fan-gallery .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+     align-items: center;
+     
+    }
+
+    .card-far-left {
+      left: -20px;
+      top: 55px;
+      transform: rotate(-22deg) translateX(-50px);
+      z-index: 0;
+      filter: brightness(0.55);
+      width: 180px;
+      height: 165px;
+    }
+
+    .card-left {
+      left: 0;
+      top: 30px;
+      transform: rotate(-12deg) translateX(-30px);
+      z-index: 1;
+      filter: brightness(0.75);
+    }
+    .card-left:hover {
+      transform: rotate(-6deg) translateX(-10px);
+      filter: brightness(1);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+      z-index: 10;
+    }
+
+    .card-center {
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 240px;
+      height: 220px;
+    }
+    .card-center:hover {
+      transform: translateX(-50%) scale(1.04);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.28);
+      z-index: 10;
+    }
+
+    .card-right {
+      right: 0;
+      top: 30px;
+      transform: rotate(12deg) translateX(30px);
+      z-index: 1;
+      filter: brightness(0.75);
+    }
+    .card-right:hover {
+      transform: rotate(6deg) translateX(10px);
+      filter: brightness(1);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+      z-index: 10;
+    }
+
+    .domain {
+      font-size: 0.85rem;
+      color: var(--green);
+      letter-spacing: 0.06em;
+      margin-top: 20px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-circle">م<img src="logo.jpeg" alt=""></div>
+    <div class="header-text">
+      <div class="site-name">Site Web <span>Mahanrif</span> — OFFICIEL</div>
+      <div class="tagline">Mahanrif TV</div>
+      <div class="url">www.mahanrif.com</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <ul class="nav-links">
+      <li class="active"><a href="accueil.html">Accueil▾</a></li>
+      <li class="#"><a href="daara dji.html">Daaradji </a></li>
+      <li><a href="anim.html">Animation</a></li>
+      <li><a href="pedago.html">Pédagogie</a></li>
+      <li><a href="cult.html">Culturelle</a></li>
+      <li><a href="contac.html">Contact</a></li>
+    </ul>
+    <div class="nav-flag">
+      <div class="b"></div>
+      <div class="w"></div>
+      <div class="r"></div>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>  <!-- overlay noire -->
+    <div class="hero-content">
+      <h1 class="hero-title">Daara Mahanrif</h1>
+      <p class="hero-subtitle">~Lycée Malick Sy – Thiès~</p>
+    </div>
+  </section>
+<br>
+<section>
+  <ul class="t">
+  <div class="daa">
+    <h2>DAARA DJI</h2>
+     <div class="separateur">
+  <span class="etoile">~~★~~</span>
+  </div>
+  <br>
+  <div class="k">
+    <img src="daara dji.jpg" alt="">
+    <p>Historique Daara Mahanrif :
+Le Daara Mahanrif fut l'accomplissement du rêve et de la détermination de jeunes élèves mourides au Lycée Malick Sy de Thiès. Il est fondé en 1977 dans le but de permettre aux apprenants de se soucier de leur religion à travers les écrits de Cheikh Ahmadou Bamba mais aussi d'oeuvrer pour la continuité du leg du vénéré Cheikh dans les établissements scolaires. Le Nom du Daara fut donné par Serigne Abdou Lahad Mbacké, Khalif général des mourides à l'époque et fils de Cheikh Ahmadou Bamba après un ziar mémorable que les membres ont effectué à Touba sous la direction de Mourchid S Souleymane Sy. 
+Le Daara a eu à traverser des périodes difficiles notamment au début de sa naissance où des problèmes ont été notés avec l'administration de l'école de l'époque, un peu hostile à cette idée qui est une première dans un établissement scolaire.  
+Mourchid S Souleymane Sy, figure marquant de Mahanrif a été même écaré de l'école pendant des mois à cause de sa détermination et de son engagement pour l'édification d'une mosquée dans l'établissement. <br> <br> <button class="S">En savoir plus</button></p>
+  </div>
+ </ul>
+</section>
+<BR></BR>
+<section>
+  <ul class="U">
+  <div class="daa">
+    <h2>ANIMATION</h2>
+    <div class="separateur">
+  <span class="etoile">~~★~~</span>
+  </div>
+  <br>
+  <br>
+   <div class="fan-gallery">
+
+    <div class="card card-left">
+      <img src="sam.jpg" alt="Photo 2"/>
+    </div>
+
+    <div class="card card-center">
+      <img src="photo krl1.jpg" alt="Photo 3"/>
+      <P>KOUREL1 MHRF</P>
+    </div>
+
+    <div class="card card-right">
+      <img src="photo krl2.jpeg" alt="Photo 4"/>
+        <P>KOUREL1 MHRF</P>
+    </div>
+
+  </div>
+  </ul>
+</section>
+<br>
+<section>
+  <ul class="J">
+  <div class="daa">
+    <h2>CULTURELLE</h2>
+    <div class="separateur">
+  <span class="etoile">~~★~~</span>
+  </div>
+  <br>
+  <div id="kourel">
+  <div class="krl1">
+    <img src="s touba.jpg" alt="">
+    <p>S touba ak xam xam</p>
+  </div>
+   <div class="krl1">
+    <img src="mame ch.jpeg" alt="">
+    <p>Waxi mame cheikh</p>
+  </div>
+  </div>
+  </ul>
+</section>
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="url">www.mahanrif.com</span>
+  </div>
+
+</div>
+
+</body>
+</html>

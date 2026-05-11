@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daara – Base de données</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:      #f0ede6;
+    --card:    #fffdf8;
+    --green:   #1e5631;
+    --green2:  #2d7a47;
+    --gold:    #c8922a;
+    --gold-lt: #f5e6c8;
+    --ink:     #1a1a2e;
+    --muted:   #7a7a8c;
+    --border:  #ddd8cc;
+    --red:     #b83232;
+    --red-lt:  #fdecea;
+    --radius:  12px;
+    --shadow:  0 8px 32px rgba(30,86,49,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif;background: url("blc.jpg"); min-height: 100vh; color: var(--ink); }
+
+  .page-header {
+    background: var(--green); padding: 22px 40px;
+    display: flex; align-items: center; gap: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .page-header .arabesque { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold); line-height: 1; }
+  .page-header h1 { color: #fff; font-size: 1.3rem; font-weight: 800; }
+  .page-header p  { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 300; }
+  .header-count {
+    margin-left: auto; background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 30px;
+    padding: 8px 20px; color: #fff; text-align: center;
+  }
+  .header-count .n { font-size: 1.6rem; font-weight: 800; color: var(--gold); line-height: 1; }
+  .header-count .l { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: .7; }
+
+  .layout {
+    display: grid; grid-template-columns: 400px 1fr; gap: 28px;
+    max-width: 1300px; margin: 0 auto; padding: 32px 28px 60px; align-items: start;
+    background-color:  var(--green-dark);
+  }
+
+  .form-card {
+    background:white; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 32px 28px; border: 1.5px solid var(--border);
+    position: sticky; top: 100px; animation: slideIn .4s ease;
+  }
+  @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
+  .form-title {
+    font-family: 'Amiri', serif; font-size: 1.5rem; color:#02341e;
+    margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--gold-lt);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color:var(--green); margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%; padding: 11px 16px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+    color: var(--ink); background:var(--green); outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus {
+    border-color: var(--green2); box-shadow: 0 0 0 3px rgba(45,122,71,0.10); background: #fff;
+  }
+
+  .radio-group { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .radio-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+    transition: border-color .2s, background .2s; user-select: none;
+  }
+  .radio-option:hover { border-color: var(--green2); background: #f5fbf7; }
+  .radio-option input[type="radio"] { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: border-color .2s;
+  }
+  .radio-dot::after {
+    content: ''; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--green2); transform: scale(0); transition: transform .2s;
+  }
+  .radio-option input:checked ~ .radio-dot { border-color: var(--green2); }
+  .radio-option input:checked ~ .radio-dot::after { transform: scale(1); }
+  .radio-option input:checked ~ .radio-label { font-weight: 700; color: var(--green); }
+  .radio-option:has(input:checked) { border-color: var(--green2); background: #f0faf4; }
+  .radio-label { font-size: 0.93rem; font-weight: 600; }
+  .radio-icon  { margin-left: auto; }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; padding: 12px; border: none; border-radius: 8px;
+    font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 700;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-save { background: var(--green); color: #fff; box-shadow: 0 4px 14px rgba(30,86,49,0.25); }
+  .btn-save:hover { background: var(--green2); }
+  .btn-whatsapp { background: #25D366; color: #fff; box-shadow: 0 4px 14px rgba(37,211,102,0.30); flex: 1; }
+  .btn-whatsapp:hover { background: #1ebe5d; }
+  .btn-reset { background: var(--gold-lt); color: var(--gold); border: 1.5px solid #e8d09a; flex: 0 0 auto; padding: 12px 18px; }
+  .btn-reset:hover { background: #f0daa8; }
+
+  .right-panel { display: flex; flex-direction: column; gap: 20px; }
+
+  .filter-bar {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px 20px; border: 1.5px solid var(--border);
+  }
+  .search-wrap { flex: 1; min-width: 180px; position: relative; }
+  .search-wrap input {
+    width: 100%; padding: 9px 14px 9px 38px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Nunito', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color .2s; background: #fafaf7;
+  }
+  .search-wrap input:focus { border-color: var(--green2); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: .9rem; color: #bbb; }
+  .filter-select select {
+    padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Nunito', sans-serif; font-size: 0.88rem; background: #fafaf7; cursor: pointer; outline: none;
+  }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+  .person-card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(30,86,49,0.07); border: 1.5px solid var(--border);
+    padding: 20px; transition: transform .2s, box-shadow .2s; animation: cardIn .3s ease;
+  }
+  @keyframes cardIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .person-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(30,86,49,0.13); }
+
+  .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; color: #fff; flex-shrink: 0; }
+  .card-name { font-weight: 800; font-size: 1rem; }
+  .card-age  { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .card-row  { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+  .card-row .icon { font-size: .85rem; width: 16px; text-align: center; }
+  .card-row .val  { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+
+  .card-status { margin-top: 12px; display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 700; }
+  .status-eleves   { background: #d8f3dc; color: #1e5631; }
+  .status-etudiant { background: #fff3cd; color: #7a5a00; }
+  .status-other    { background: #ede8f5; color: #5b3fa6; }
+
+  .card-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .card-btn {
+    flex: 1; padding: 7px; border: 1.5px solid var(--border); border-radius: 6px;
+    background: none; font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; transition: background .15s, border-color .15s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .card-btn.edit { color: var(--green2); }
+  .card-btn.edit:hover { background: #f0faf4; border-color: var(--green2); }
+  .card-btn.del  { color: var(--red); }
+  .card-btn.del:hover { background: var(--red-lt); border-color: var(--red); }
+
+  .empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty .big { font-size: 3rem; margin-bottom: 10px; }
+
+  #toasts { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+  .toast { padding: 12px 20px; border-radius: 8px; font-size: .88rem; font-weight: 700; color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.15); animation: tIn .3s ease; }
+  @keyframes tIn { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .toast-ok  { background: var(--green2); }
+  .toast-err { background: var(--red); }
+
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200; align-items: center; justify-content: center; }
+  .overlay.open { display: flex; }
+  .confirm-box { background: var(--card); border-radius: var(--radius); padding: 30px 28px; max-width: 380px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,.2); animation: slideIn .25s ease; }
+  .confirm-box h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--red); }
+  .confirm-box p  { font-size: .9rem; color: var(--muted); margin-bottom: 20px; }
+  .confirm-row { display: flex; gap: 10px; justify-content: flex-end; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .form-card { position: static; }
+    .page-header { padding: 16px 20px; }
+  }
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1a5c1a;
+      --green-mid:    #2a7a2a;
+      --green-nav:    #f5f5f0;
+      --gold:         #d4af37;
+      --white:        #ffffff;
+      --text-light:   #e8f5e8;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 10px;
+    }
+
+    .site-wrapper {
+      width: 100%;
+      max-width: 980px;
+      box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    }
+
+    .header {
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 22px;
+      border-bottom: 2px solid var(--green-mid);
+    }
+
+    .logo-circle img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+
+    .header-text .site-name { color: #fff; font-size: 15px; font-weight: 700; }
+    .header-text .site-name span { color: var(--gold); }
+    .header-text .tagline { color: #e8f5e8; font-size: 11px; margin-top: 2px; }
+    .header-text .url { color: var(--gold); font-size: 12px; font-weight: 600; margin-top: 3px; }
+
+    .nav {
+      background: var(--green-nav);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      border-bottom: 3px solid var(--green-mid);
+    }
+
+    .nav-links { list-style: none; display: flex; }
+    .nav-links li a {
+      display: block;
+      padding: 13px 16px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links li a:hover { background: #2a7a2a; color: white; }
+    .nav-links li.active a {
+      background: #2a7a2a;
+      color: white;
+      border-bottom: 3px solid #1a5c1a;
+    }
+
+    .hero {
+      position: relative;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('h1.jpg') center/cover no-repeat;
+      height: 450px;
+      border: #02341e solid;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--green-dark);
+      opacity: 0.4;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 28px;
+    }
+
+    .btn-decouvrez {
+      background: #2a7a2a;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-decouvrez:hover { background: #3a9a3a; transform: translateY(-1px); }
+
+    .footer {
+      background: var(--green-dark);
+      border-top: 2px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+    }
+    .footer .url { color: var(--gold); font-size: 18px; font-weight: 700; }
+
+    /* LANG SWITCHER */
+    .lang-switcher { position: relative; }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: green;
+      border: 1px solid #ccc;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background .2s;
+    }
+    .lang-btn:hover { background: #1a7a1a; }
+
+    .lang-btn .arrow {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.7);
+      transition: transform .25s;
+    }
+    .lang-switcher.open .arrow { transform: rotate(180deg); }
+
+    .lang-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      background: #1a5c1a;
+      border: 1px solid #2a7a2a;
+      border-radius: 10px;
+      padding: 6px;
+      min-width: 160px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s;
+      z-index: 200;
+    }
+    .lang-switcher.open .lang-dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      transition: background .15s, color .15s;
+    }
+    .lang-option:hover { background: #2a7a2a; color: white; }
+    .lang-option.active { background: #2a7a2a; color: white; font-weight: 600; }
+
+    [dir="rtl"] .nav-links { flex-direction: row-reverse; }
+    [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+   .form-title img{
+    height: 50px;
+    width: 50px;
+    border-radius: 40px;
+   }
+
+</style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-circle">
+      <img src="logo.jpeg" alt="Logo Mahanrif">
+    </div>
+    <div class="header-text">
+      <div class="site-name">Site Web <span>Mahanrif</span> — OFFICIEL</div>
+      <div class="tagline">Mahanrif TV</div>
+      <div class="url">www.mahanrif.com</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <ul class="nav-links">
+      <li ><a href="accueil.html" data-i18n="nav_accueil">Accueil</a></li>
+      <li><a href="daara dji.html" data-i18n="nav_daara">Daaradji</a></li>
+      <li><a href="anim.html"      data-i18n="nav_anim">Animation</a></li>
+      <li><a href="pedago.html"    data-i18n="nav_pedago">Pédagogie</a></li>
+      <li><a href="cult.html"      data-i18n="nav_cult">Culturelle</a></li>
+      <li class="active"><a href="contac.html"   data-i18n="nav_contact">Contact▾</a></li>
+    </ul>
+
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn">
+        <span id="currentFlag">🇫🇷</span>
+        <span id="currentLang">FR</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option" data-lang="ar" data-flag="🇸🇦" data-dir="rtl">
+          <span class="flag">🇸🇦</span> العربية
+        </div>
+        <div class="lang-option" data-lang="en" data-flag="🇬🇧" data-dir="ltr">
+          <span class="flag">🇬🇧</span> English
+        </div>
+        <div class="lang-option active" data-lang="fr" data-flag="🇫🇷" data-dir="ltr">
+          <span class="flag">🇫🇷</span> Français
+        </div>
+        <div class="lang-option" data-lang="es" data-flag="🇪🇸" data-dir="ltr">
+          <span class="flag">🇪🇸</span> Español
+        </div>
+      </div>
+    </div>
+  </nav>
+<div class="page-header">
+  <div class="arabesque">داara</div>
+  <div>
+    <h1>Base de données – Daara Mahanrif</h1>
+    <p>Gestion des membres</p>
+  </div>
+  <div class="header-count">
+    <div class="n" id="hcount">0</div>
+    <div class="l">Inscrits</div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="form-card" id="form-card">
+    <div class="form-title">
+        <img src="logo.jpeg" alt=""><span id="form-title-text">Nouveau membre</span></div>
+
+    <div class="field">
+      <label>Nom</label>
+      <input type="text" id="f-nom" placeholder="ex : ..." />
+    </div>
+    <div class="field">
+      <label>Prénom</label>
+      <input type="text" id="f-prenom" placeholder="ex : ..." />
+    </div>
+    <div class="field">
+      <label>Âge</label>
+      <input type="number" id="f-age" placeholder="ex : .." min="1" max="120" />
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="f-email" placeholder="ex : ...@email.com" />
+    </div>
+    <div class="field">
+      <label>Téléphone</label>
+      <input type="tel" id="f-tel" placeholder="ex : .. ... .. .." />
+    </div>
+    <div class="field">
+      <label>Status</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="status" value="eleves" checked />
+          <span class="radio-dot"></span>
+          <span class="radio-label">Élèves</span>
+          <span class="radio-icon">🎒</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="status" value="etudiant" />
+          <span class="radio-dot"></span>
+          <span class="radio-label">Étudiant</span>
+          <span class="radio-icon">🎓</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="status" value="other" />
+          <span class="radio-dot"></span>
+          <span class="radio-label">Other</span>
+          <span class="radio-icon">👤</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-save" onclick="savePerson()">💾 Enregistrer</button>
+      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Envoyer WhatsApp
+      </button>
+      <button class="btn btn-reset" onclick="resetForm()" title="Effacer">↺</button>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search" placeholder="Rechercher par nom…" oninput="render()" />
+      </div>
+      <div class="filter-select">
+        <select id="filter-status" onchange="render()">
+          <option value="">Tous les statuts</option>
+          <option value="eleves">Élèves</option>
+          <option value="etudiant">Étudiant</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay-del">
+  <div class="confirm-box">
+    <h3>🗑 Supprimer</h3>
+    <p>Voulez-vous supprimer <strong id="del-name"></strong> ?</p>
+    <div class="confirm-row">
+      <button class="btn btn-reset" style="flex:0 0 auto;padding:9px 18px" onclick="closeOverlay()">Annuler</button>
+      <button class="btn btn-save" style="flex:0 0 auto;padding:9px 18px;background:var(--red)" onclick="confirmDel()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="url">www.mahanrif.com</span>
+  </div>
+
+<script>
+const KEY = 'daara_v2';
+let db = JSON.parse(localStorage.getItem(KEY) || '[]');
+let editId = null, delId = null;
+
+const COLORS = ['#1e5631','#c8922a','#1a6fa8','#7b3fa6','#b83232','#2d7a6e','#8a5c2e'];
+
+function color(str) {
+  let h = 0;
+  for (let c of str) h = (h * 31 + c.charCodeAt(0)) % COLORS.length;
+  return COLORS[h];
+}
+function initials(nom, prenom) { return ((prenom[0]||'') + (nom[0]||'')).toUpperCase(); }
+function statusLabel(s) { return { eleves:'Élèves', etudiant:'Étudiant', other:'Other' }[s] || s; }
+function statusClass(s) { return { eleves:'status-eleves', etudiant:'status-etudiant', other:'status-other' }[s] || ''; }
+function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+
+function toast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'toast toast-' + (type === 'ok' ? 'ok' : 'err');
+  t.textContent = msg;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+function savePerson() {
+  const nom    = document.getElementById('f-nom').value.trim();
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const age    = document.getElementById('f-age').value.trim();
+  const email  = document.getElementById('f-email').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const status = document.querySelector('input[name="status"]:checked')?.value || 'eleves';
+  if (!nom || !prenom) { toast('Nom et Prénom sont obligatoires.', 'err'); return; }
+  if (editId !== null) {
+    const idx = db.findIndex(x => x.id === editId);
+    db[idx] = { ...db[idx], nom, prenom, age, email, tel, status };
+    toast(prenom + ' ' + nom + ' modifié ✓', 'ok');
+    editId = null;
+    document.getElementById('form-title-text').textContent = 'Nouveau membre';
+  } else {
+    db.push({ id: Date.now(), nom, prenom, age, email, tel, status });
+    toast(prenom + ' ' + nom + ' ajouté ✓', 'ok');
+  }
+  save(); render(); resetForm();
+}
+
+function sendWhatsApp() {
+  const nom    = document.getElementById('f-nom').value.trim();
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const age    = document.getElementById('f-age').value.trim();
+  const email  = document.getElementById('f-email').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const status = document.querySelector('input[name="status"]:checked')?.value || 'eleves';
+  if (!nom || !prenom || !age || !email || !tel) {
+    toast("Veuillez remplir tous les champs avant d'envoyer.", 'err');
+    return;
+  }
+  const msg = '📋 *Nouvelle inscription – Daara*\n\n'
+    + '👤 *Nom :* ' + nom + '\n'
+    + '👤 *Prénom :* ' + prenom + '\n'
+    + '🎂 *Âge :* ' + age + ' ans\n'
+    + '✉️ *Email :* ' + email + '\n'
+    + '📞 *Téléphone :* ' + tel + '\n'
+    + '🏷️ *Status :* ' + statusLabel(status);
+  window.open('https://wa.me/221787418860?text=' + encodeURIComponent(msg), '_blank');
+  toast('Ouverture WhatsApp…', 'ok');
+}
+
+function resetForm() {
+  ['f-nom','f-prenom','f-age','f-email','f-tel'].forEach(id => document.getElementById(id).value = '');
+  document.querySelector('input[name="status"][value="eleves"]').checked = true;
+  editId = null;
+  document.getElementById('form-title-text').textContent = 'Nouveau membre';
+}
+
+function editPerson(id) {
+  const p = db.find(x => x.id === id); if (!p) return;
+  editId = id;
+  document.getElementById('f-nom').value    = p.nom;
+  document.getElementById('f-prenom').value = p.prenom;
+  document.getElementById('f-age').value    = p.age;
+  document.getElementById('f-email').value  = p.email;
+  document.getElementById('f-tel').value    = p.tel;
+  const r = document.querySelector('input[name="status"][value="' + p.status + '"]');
+  if (r) r.checked = true;
+  document.getElementById('form-title-text').textContent = 'Modifier';
+  document.getElementById('form-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function askDelete(id) {
+  delId = id;
+  const p = db.find(x => x.id === id);
+  document.getElementById('del-name').textContent = p.prenom + ' ' + p.nom;
+  document.getElementById('overlay-del').classList.add('open');
+}
+function closeOverlay() { document.getElementById('overlay-del').classList.remove('open'); }
+function confirmDel() {
+  const p = db.find(x => x.id === delId);
+  db = db.filter(x => x.id !== delId);
+  save(); render(); closeOverlay();
+  toast(p.prenom + ' ' + p.nom + ' supprimé', 'err');
+}
+
+function render() {
+  const q    = document.getElementById('search').value.toLowerCase();
+  const st   = document.getElementById('filter-status').value;
+  const grid = document.getElementById('cards-grid');
+  let list = db.filter(p => {
+    const name = (p.prenom + ' ' + p.nom).toLowerCase();
+    if (q && !name.includes(q)) return false;
+    if (st && p.status !== st) return false;
+    return true;
+  });
+  document.getElementById('hcount').textContent = db.length;
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty"><div class="big">📭</div><p>Aucun résultat.</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(p =>
+    '<div class="person-card">' +
+      '<div class="card-top">' +
+        '<div class="avatar" style="background:' + color(p.nom + p.prenom) + '">' + initials(p.nom, p.prenom) + '</div>' +
+        '<div><div class="card-name">' + p.prenom + ' ' + p.nom + '</div>' +
+        '<div class="card-age">' + (p.age ? p.age + ' ans' : '–') + '</div></div>' +
+      '</div>' +
+      (p.email ? '<div class="card-row"><span class="icon">✉️</span><span class="val">' + p.email + '</span></div>' : '') +
+      (p.tel   ? '<div class="card-row"><span class="icon">📞</span><span class="val">' + p.tel   + '</span></div>' : '') +
+      '<span class="card-status ' + statusClass(p.status) + '">' + statusLabel(p.status) + '</span>' +
+      '<div class="card-actions">' +
+        '<button class="card-btn edit" onclick="editPerson(' + p.id + ')">✏️ Modifier</button>' +
+        '<button class="card-btn del"  onclick="askDelete(' + p.id + ')">🗑 Supprimer</button>' +
+      '</div></div>'
+  ).join('');
+}
+
+if (!db.length) {
+  db = [
+    { id:1, nom:'Diallo', prenom:'Moussa', age:'12', email:'moussa@mail.com', tel:'77 111 22 33', status:'eleves' },
+    { id:2, nom:'Sow',    prenom:'Fatou',  age:'20', email:'fatou@mail.com',  tel:'76 222 33 44', status:'etudiant' },
+    { id:3, nom:'Ndiaye', prenom:'Cheikh', age:'15', email:'cheikh@mail.com', tel:'78 333 44 55', status:'eleves' },
+  ];
+  save();
+}
+render();
+
+document.getElementById('overlay-del').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('overlay-del')) closeOverlay();
+});
+  const translations = {
+    fr: {
+      nav_accueil:   "Accueil",
+      nav_daara:     "Daaradji",
+      nav_anim:      "Animation",
+      nav_pedago:    "Pédagogie",
+      nav_cult:      "Culturelle",
+      nav_contact:   "Contact",
+      hero_subtitle: "Lycée Malick Sy – Thiès",
+      btn_decouvrez: "Découvrez",
+    },
+    ar: {
+      nav_accueil:   "الرئيسية",
+      nav_daara:     "داراجي",
+      nav_anim:      "الترفيه",
+      nav_pedago:    "التربية",
+      nav_cult:      "الثقافة",
+      nav_contact:   "اتصل بنا",
+      hero_subtitle: "ثانوية مالك سي – تيس",
+      btn_decouvrez: "اكتشف",
+    },
+    en: {
+      nav_accueil:   "Home",
+      nav_daara:     "Daaradji",
+      nav_anim:      "Animation",
+      nav_pedago:    "Pedagogy",
+      nav_cult:      "Culture",
+      nav_contact:   "Contact",
+      hero_subtitle: "Malick Sy High School – Thiès",
+      btn_decouvrez: "Discover",
+    },
+    es: {
+      nav_accueil:   "Inicio",
+      nav_daara:     "Daaradji",
+      nav_anim:      "Animación",
+      nav_pedago:    "Pedagogía",
+      nav_cult:      "Cultura",
+      nav_contact:   "Contacto",
+      hero_subtitle: "Instituto Malick Sy – Thiès",
+      btn_decouvrez: "Descubrir",
+    }
+  };
+
+  const switcher = document.getElementById('langSwitcher');
+  const btn      = document.getElementById('langBtn');
+  const flagEl   = document.getElementById('currentFlag');
+  const labelEl  = document.getElementById('currentLang');
+  const dropdown = document.getElementById('langDropdown');
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    switcher.classList.toggle('open');
+  });
+
+  document.addEventListener('click', () => switcher.classList.remove('open'));
+
+  dropdown.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      flagEl.textContent  = opt.dataset.flag;
+      labelEl.textContent = opt.dataset.lang.toUpperCase();
+      dropdown.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      setLanguage(opt.dataset.lang, opt.dataset.dir);
+      switcher.classList.remove('open');
+    });
+  });
+
+  function setLanguage(lang, dir) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir  = dir || 'ltr';
+    const t = translations[lang];
+    if (!t) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+    });
+  }
+</script>
+</body>
+</html>

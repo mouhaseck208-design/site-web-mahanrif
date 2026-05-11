@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xassidas — Bibliothèque Spirituelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-dark: #8a6820;
+      --dark: #0d0b08;
+      --dark-2: #161310;
+      --dark-3: #1f1b15;
+      --dark-4: #2a2318;
+      --cream: #f5edd8;
+      --cream-dim: #c8b898;
+      --accent: #7a4f1e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: url("blc.jpg");
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(122,79,30,0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(201,168,76,0.015) 0px, rgba(201,168,76,0.015) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(-45deg, rgba(201,168,76,0.015) 0px, rgba(201,168,76,0.015) 1px, transparent 1px, transparent 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 0 50px;
+    }
+
+    .arabic-top {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      opacity: 0.7;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      animation: fadeDown 1s ease both;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      animation: fadeDown 1s 0.1s ease both;
+    }
+
+    .ornament-line {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .ornament-line.right {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .ornament-diamond {
+      width: 8px; height: 8px;
+      background: rgb(28, 46, 1);
+      transform: rotate(45deg);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgb(28, 46, 1);
+      line-height: 1.1;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    h1 span { color: var(--gold); font-style: italic; }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgb(28, 46, 1);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeDown 1s 0.3s ease both;
+    }
+
+    .search-wrap {
+      margin: 36px 0 44px;
+      position: relative;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solidrgb(28, 46, 1);
+      border-radius: 3px;
+      padding: 14px 20px 14px 48px;
+      color:rgb(28, 46, 1);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .search-wrap input::placeholder { color:rgb(28, 46, 1); }
+    .search-wrap input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .cat-btn {
+      padding: 7px 18px;
+      border: 1px solidrgb(28, 46, 1);
+      border-radius: 2px;
+      background: transparent;
+      color: rgb(28, 46, 1);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-radius: 10px;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background:rgb(28, 46, 1);
+      border-color: white;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .xassida-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .xassida-card {
+      background:rgb(28, 46, 1);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-left: 3px solid var(--gold-dark);
+      padding: 20px 24px;
+      transition: all 0.3s;
+      animation: fadeUp 0.6s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .xassida-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(201,168,76,0.04), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .xassida-card:hover {
+      border-left-color: var(--gold);
+      background:rgb(28, 46, 1);
+    }
+
+    .xassida-card:hover::before { opacity: 1; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-info { flex: 1; }
+
+    .card-number {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 3px;
+    }
+
+    .card-meta {
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+      font-style: italic;
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 1px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .badge-duration {
+      background:rgb(28, 46, 1);
+      color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,0.25);
+    }
+
+    .badge-size {
+      background: rgb(28, 46, 1);
+      color: var(--cream-dim);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card-player {
+      margin-top: 16px;
+      display: none;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .card-player.open { display: block; }
+
+    audio {
+      width: 100%;
+      height: 36px;
+      filter: invert(1) sepia(1) saturate(0.5) hue-rotate(5deg);
+      opacity: 0.85;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-play, .btn-download {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-play {
+      background: transparent;
+      border: 1px solid white;
+      color:white;
+    }
+
+    .btn-play:hover {
+      background:rgb(28, 46, 1);
+      border-color: var(--gold);
+    }
+
+    .btn-download {
+      background:white;
+      border: 1px solid var(--gold-dark);
+      color: rgb(28, 46, 1);
+    }
+
+    .btn-download:hover {
+      background: rgb(28, 46, 1);
+      border-color: var(--gold);
+      color:rgb(28, 46, 1);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 60px;
+      color: rgba(197,184,152,0.35);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+    }
+
+    .footer-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-line {
+      height: 1px;
+      width: 60px;
+      background: rgba(201,168,76,0.2);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .xassida-card:nth-child(1) { animation-delay: 0.1s; }
+    .xassida-card:nth-child(2) { animation-delay: 0.2s; }
+    .xassida-card:nth-child(3) { animation-delay: 0.3s; }
+    .xassida-card:nth-child(4) { animation-delay: 0.4s; }
+    .xassida-card:nth-child(5) { animation-delay: 0.5s; }
+    .xassida-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .xassida-card.hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .card-top { flex-direction: column; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="arabic-top">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+    <h1>Bibliothèque des <span>Xassidas</span></h1>
+    <p class="subtitle">Chants spirituels — Écouter & Télécharger</p>
+  </header>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Rechercher un xassida…" oninput="filterXassidas()"/>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterByCategory('all', this)">Tous</button>
+    <button class="cat-btn" onclick="filterByCategory('mouride', this)">Mouride</button>
+    <button class="cat-btn" onclick="filterByCategory('tidiane', this)">Tidiane</button>
+    <button class="cat-btn" onclick="filterByCategory('layene', this)">Layène</button>
+    <button class="cat-btn" onclick="filterByCategory('qadiri', this)">Qadiri</button>
+  </div>
+
+  <div class="xassida-list" id="xassidaList">
+
+    <div class="xassida-card" data-category="mouride" data-title="Matlaboul Fawzeyni">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 01</div>
+          <div class="card-title">Matlaboul Fawzeyni</div>
+          <div class="card-meta">Cheikh Ahmadou Bamba · Mouride</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">12:34</span>
+          <span class="badge badge-size">8.6 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="audio/matlaboul_fawzeyni.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="audio/matlaboul_fawzeyni.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="xassida-card" data-category="mouride" data-title="Jazboul Kouloub">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 02</div>
+          <div class="card-title">Jazboul Kouloub</div>
+          <div class="card-meta">Cheikh Ahmadou Bamba · Mouride</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">18:22</span>
+          <span class="badge badge-size">12.4 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="ABABTU.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="ABABTU.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="xassida-card" data-category="tidiane" data-title="Salaatul Fatihi">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 03</div>
+          <div class="card-title">Salaatul Fatihi</div>
+          <div class="card-meta">Tidianiyya · Tradition Tidiane</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">09:15</span>
+          <span class="badge badge-size">6.3 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="audio/salaatul_fatihi.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="audio/salaatul_fatihi.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="xassida-card" data-category="mouride" data-title="Burdatoul Mustapha">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 04</div>
+          <div class="card-title">Burdatoul Mustapha</div>
+          <div class="card-meta">Cheikh Ahmadou Bamba · Mouride</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">22:08</span>
+          <span class="badge badge-size">15.1 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="audio/burdatoul_mustapha.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="audio/burdatoul_mustapha.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="xassida-card" data-category="layene" data-title="Mame Limamou Laye">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 05</div>
+          <div class="card-title">Khassida bi Mame Limamou</div>
+          <div class="card-meta">Communauté Layène · Layène</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">14:50</span>
+          <span class="badge badge-size">10.2 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="audio/layene_khassida.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="audio/layene_khassida.mp3"></audio>
+      </div>
+    </div>
+
+    <div class="xassida-card" data-category="qadiri" data-title="Qasida Ghawthiyya">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-number">Xassida 06</div>
+          <div class="card-title">Qasida Ghawthiyya</div>
+          <div class="card-meta">Abd Al-Qadir Al-Jilani · Qadiri</div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-duration">16:40</span>
+          <span class="badge badge-size">11.4 MB</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-play" onclick="togglePlayer(this)">▶ Écouter</button>
+        <a class="btn-download" href="audio/qasida_ghawthiyya.mp3" download>⬇ Télécharger</a>
+      </div>
+      <div class="card-player">
+        <audio controls src="audio/qasida_ghawthiyya.mp3"></audio>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-ornament">
+      <div class="footer-line"></div>
+      <div class="ornament-diamond" style="opacity:0.3"></div>
+      <div class="footer-line"></div>
+    </div>
+    <p>Pour ajouter un xassida, mets ton fichier MP3 dans le dossier <code>audio/</code></p>
+  </footer>
+
+</div>
+
+<script>
+  let currentCategory = 'all';
+
+  function togglePlayer(btn) {
+    const card = btn.closest('.xassida-card');
+    const player = card.querySelector('.card-player');
+    const isOpen = player.classList.contains('open');
+
+    document.querySelectorAll('.card-player.open').forEach(p => {
+      p.classList.remove('open');
+      p.querySelector('audio').pause();
+      p.closest('.xassida-card').querySelector('.btn-play').textContent = '▶ Écouter';
+    });
+
+    if (!isOpen) {
+      player.classList.add('open');
+      btn.textContent = '■ Fermer';
+    }
+  }
+
+  function filterByCategory(cat, btnEl) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    applyFilters();
+  }
+
+  function filterXassidas() { applyFilters(); }
+
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.xassida-card').forEach(card => {
+      const matchCat = currentCategory === 'all' || card.dataset.category === currentCategory;
+      const matchSearch = card.dataset.title.toLowerCase().includes(query) ||
+                          card.querySelector('.card-meta').textContent.toLowerCase().includes(query);
+      card.classList.toggle('hidden', !(matchCat && matchSearch));
+    });
+  }
+</script>
+</body>
+</html>

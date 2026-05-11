@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xassidas Xam Xam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --dark: #0d0d0d;
+      --dark2: #1a1710;
+      --dark3: #242118;
+      --text: #f0e8d0;
+      --text-muted: #a89870;
+      --green: #2e6b4f;
+      --green-light: #3d8f68;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--dark);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(46,107,79,0.08) 0%, transparent 60%);
+    }
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    header::before {
+      content: '☽';
+      font-size: 2rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 10px;
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px rgba(201,168,76,0.3); }
+      50% { text-shadow: 0 0 25px rgba(201,168,76,0.8), 0 0 50px rgba(201,168,76,0.4); }
+    }
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 10px;
+      font-weight: 300;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 30px 20px 0;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--text-muted);
+      padding: 10px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    }
+    .section {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    .section.active { display: block; }
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(15px); }
+    }
+    /* PDF CARD */
+    .pdf-card {
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      padding: 22px 25px;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    .pdf-card:nth-child(1) { animation-delay: 0.1s; }
+    .pdf-card:nth-child(2) { animation-delay: 0.2s; }
+    .pdf-card:nth-child(3) { animation-delay: 0.3s; }
+    .pdf-card:nth-child(4) { animation-delay: 0.4s; }
+    .pdf-card:nth-child(5) { animation-delay: 0.5s; }
+    .pdf-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: var(--dark3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .pdf-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pdf-left { display: flex; align-items: center; gap: 14px; }
+    .pdf-icon {
+      width: 48px;
+      height: 58px;
+      background: linear-gradient(135deg, #c0392b, #e74c3c);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(231,76,60,0.3);
+      position: relative;
+    }
+    .pdf-icon::after {
+      content: 'PDF';
+      position: absolute;
+      bottom: 5px;
+      font-size: 0.45rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+    }
+    .pdf-info { display: flex; flex-direction: column; gap: 4px; }
+    .pdf-title { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--text); }
+    .pdf-subtitle { font-size: 0.75rem; color: var(--text-muted); }
+    .pdf-badge {
+      background: rgba(231,76,60,0.15);
+      color: #e74c3c;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(231,76,60,0.3);
+      height: fit-content;
+    }
+    .pdf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      color: var(--gold);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(201,168,76,0.3);
+      transition: all 0.3s ease;
+    }
+    .view-btn:hover {
+      background: rgba(201,168,76,0.25);
+      box-shadow: 0 4px 15px rgba(201,168,76,0.2);
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: white;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      box-shadow: 0 4px 15px rgba(46,107,79,0.5);
+      transform: scale(1.03);
+    }
+    /* VIDEO CARD */
+    .video-card {
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 25px;
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    .video-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .video-info {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .video-title { font-family: 'Amiri', serif; font-size: 1.15rem; color: var(--text); }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    footer span { color: var(--gold); }
+    @media (max-width: 500px) {
+      .pdf-meta, .video-info { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Xassidas Xam Xam</h1>
+    <p>Télécharge et consulte les Xassidas PDF et vidéos</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('pdf')">📄 Xassidas PDF</button>
+    <button class="tab-btn" onclick="showTab('video')">🎬 Vidéos</button>
+  </div>
+
+  <!-- ========== SECTION PDF ========== -->
+  <div id="tab-pdf" class="section active">
+    <h2 class="section-title">📄 Xassidas PDF</h2>
+
+    <!-- ✏️ PDF 1 — Remplace REMPLACE_PAR_TON_ID_1 par l'ID Google Drive -->
+    <div class="pdf-card">
+      <div class="pdf-meta">
+        <div class="pdf-left">
+          <div class="pdf-icon">📖</div>
+          <div class="pdf-info">
+            <span class="pdf-title">Xassida 1 — Nom du Xassida</span>
+            <span class="pdf-subtitle">Xam Xam • PDF</span>
+          </div>
+        </div>
+        <span class="pdf-badge">PDF</span>
+      </div>
+      <div class="pdf-actions">
+        <a class="view-btn" href="https://drive.google.com/file/d/REMPLACE_PAR_TON_ID_1/preview" target="_blank">👁️ Consulter</a>
+        <a class="download-btn" href="https://drive.google.com/uc?export=download&id=REMPLACE_PAR_TON_ID_1" download>⬇️ Télécharger</a>
+      </div>
+    </div>
+
+    <!-- ✏️ PDF 2 -->
+    <div class="pdf-card">
+      <div class="pdf-meta">
+        <div class="pdf-left">
+          <div class="pdf-icon">📖</div>
+          <div class="pdf-info">
+            <span class="pdf-title">Xassida 2 — Nom du Xassida</span>
+            <span class="pdf-subtitle">Xam Xam • PDF</span>
+          </div>
+        </div>
+        <span class="pdf-badge">PDF</span>
+      </div>
+      <div class="pdf-actions">
+        <a class="view-btn" href="https://drive.google.com/file/d/REMPLACE_PAR_TON_ID_2/preview" target="_blank">👁️ Consulter</a>
+        <a class="download-btn" href="https://drive.google.com/uc?export=download&id=REMPLACE_PAR_TON_ID_2" download>⬇️ Télécharger</a>
+      </div>
+    </div>
+
+    <!-- ✏️ PDF 3 -->
+    <div class="pdf-card">
+      <div class="pdf-meta">
+        <div class="pdf-left">
+          <div class="pdf-icon">📖</div>
+          <div class="pdf-info">
+            <span class="pdf-title">Xassida 3 — Nom du Xassida</span>
+            <span class="pdf-subtitle">Xam Xam • PDF</span>
+          </div>
+        </div>
+        <span class="pdf-badge">PDF</span>
+      </div>
+      <div class="pdf-actions">
+        <a class="view-btn" href="https://drive.google.com/file/d/REMPLACE_PAR_TON_ID_3/preview" target="_blank">👁️ Consulter</a>
+        <a class="download-btn" href="https://drive.google.com/uc?export=download&id=REMPLACE_PAR_TON_ID_3" download>⬇️ Télécharger</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== SECTION VIDEO ========== -->
+  <div id="tab-video" class="section">
+    <h2 class="section-title">🎬 Vidéos Xam Xam</h2>
+
+    <!-- ✏️ VIDEO 1 — Remplace REMPLACE_PAR_ID_YOUTUBE_1 par l'ID YouTube -->
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/REMPLACE_PAR_ID_YOUTUBE_1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <span class="video-title">Titre de la Vidéo 1</span>
+        <a class="download-btn" href="https://drive.google.com/uc?export=download&id=REMPLACE_PAR_TON_ID_VIDEO_1" download>⬇️ Télécharger</a>
+      </div>
+    </div>
+
+    <!-- ✏️ VIDEO 2 -->
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/REMPLACE_PAR_ID_YOUTUBE_2"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <span class="video-title">Titre de la Vidéo 2</span>
+        <a class="download-btn" href="https://drive.google.com/uc?export=download&id=REMPLACE_PAR_TON_ID_VIDEO_2" download>⬇️ Télécharger</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Fait avec <span>♥</span> — Xassidas Xam Xam</p>
+  </footer>
+
+  <script>
+    function showTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
